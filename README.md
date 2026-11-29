@@ -4,6 +4,13 @@
 [![PyPI](https://img.shields.io/pypi/v/reask)](https://pypi.org/project/reask/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Nezhinskiy/reask/blob/main/LICENSE)
 
+reask is an [Agent Skill](https://agentskills.io) for developers who work with Claude Code, Codex,
+Cursor or Gemini CLI. When your coding agent asks a question you cannot answer, `/reask` makes it
+ask the same question again as a briefing you can decide from.
+
+**Status:** alpha. Latest release 0.4.0 (2026-11-06), one maintainer. CI tests the Claude Code
+installs only; the Codex, Cursor and Gemini CLI install lines below are not tested here.
+
 **Five letters, and you understand the decision.** Your agent asked you something and you cannot
 answer it: you lost the context, the options are jargon, or you cannot see what actually differs
 between them. Type `/reask`. The same question comes back written for someone who just walked in:
@@ -19,9 +26,8 @@ npx skills add Nezhinskiy/reask --global --agent gemini-cli    # Gemini CLI
 ```
 
 These use the [Skills CLI](https://github.com/vercel-labs/skills). The Claude Code plugin, Python
-and claude.ai routes are
-[further down](https://github.com/Nezhinskiy/reask#more-ways-to-install). reask is an
-[Agent Skill](https://agentskills.io): one file,
+and claude.ai routes are [further down](https://github.com/Nezhinskiy/reask#more-ways-to-install).
+The skill is one file,
 [`SKILL.md`](https://github.com/Nezhinskiy/reask/blob/main/skills/reask/SKILL.md).
 
 ## How to use it
@@ -87,13 +93,25 @@ With reask installed, the same words bring back:
 >
 > **Recommendation:** A, leaning. It replaces my earlier pick (B) because adding a column with a fixed default is instant, so the column can be NOT NULL from the start. B's advantage only matters while the fill-in script is running.
 
-Both replies are real output from Claude Opus 5.5 with reask 0.3.0 on a small test project, trimmed
-to this one question. The first option here is new: the agent had not offered it before, and it
-replaced its own earlier plan. That does not happen on every question, and the option is yours to
-take or leave.
+Both replies are real output from Claude Opus 5.5 on a small test project, trimmed to this one
+question. The reask reply came from a pre-release build between 0.3.0 and 0.4.0, whose `SKILL.md`
+differs from the released 0.3.0 only in its version number; 0.4.0 has changed the skill since. The
+transcript is not published in this repository. The first option here is new: the agent had not
+offered it before, and it replaced its own earlier plan. That does not happen on every question,
+and the option is yours to take or leave.
 
 In Claude Code the question arrives with its answers as options to pick, the recommended one
 first.
+
+## Why it works
+
+Agents ask good questions in the wrong register: they have the whole session in context and
+you do not. reask fixes the register, not the question. It keeps the decision yours (it never
+starts on its default), states each option's downside at full strength, and ties the
+recommendation to facts from your work, so you can overrule it with one reply.
+
+It does not ask questions of its own. Tools that interview you before a task starts decide *what*
+to ask; reask works on a question the agent has already asked and you cannot yet answer.
 
 ## More ways to install
 
@@ -128,16 +146,6 @@ Settings > Capabilities > Skills.
 **By hand:** copy `skills/reask/SKILL.md` into a `reask/` folder in your agent's skills
 directory.
 
-## Why it works
-
-Agents ask good questions in the wrong register: they have the whole session in context and
-you do not. reask fixes the register, not the question. It keeps the decision yours (it never
-starts on its default), states each option's downside at full strength, and ties the
-recommendation to facts from your work, so you can overrule it with one reply.
-
-It does not ask questions of its own. Tools that interview you before a task starts decide *what*
-to ask; reask works on a question the agent has already asked and you cannot yet answer.
-
 ## Troubleshooting
 
 **`/reask` is not recognised.** The command depends on how you installed it: `/reask` with the
@@ -161,7 +169,11 @@ with the transcript.
 ## Contributing and security
 
 Behaviour reports with a transcript are the most useful contribution; see
-[CONTRIBUTING.md](https://github.com/Nezhinskiy/reask/blob/main/CONTRIBUTING.md). Report
+[CONTRIBUTING.md](https://github.com/Nezhinskiy/reask/blob/main/CONTRIBUTING.md). Tasks that are
+ready to pick up carry the
+[`help wanted`](https://github.com/Nezhinskiy/reask/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+label. You may use a coding assistant: say in the pull request which parts it wrote, and be ready
+to explain every changed line yourself. Report
 vulnerabilities privately, as described in
 [SECURITY.md](https://github.com/Nezhinskiy/reask/blob/main/SECURITY.md). Every release is built
 in CI and carries a
